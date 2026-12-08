@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اطلب مساعدة — مهندس دليفري</title>
+<meta name="description" content="ابعت تفاصيل مشروعك والموعد النهائي، ونرد في ٢٤ ساعة.">
+<meta name="theme-color" content="#122239">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta property="og:title" content="اطلب مساعدة — مهندس دليفري">
+<meta property="og:description" content="ابعت تفاصيل مشروعك والموعد النهائي، ونرد في ٢٤ ساعة.">
+<meta property="og:image" content="lockup-2d.png">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="">
+<header class="hdr"><div class="wrap">
+  <a class="brand" href="index.html"><img src="mark-2d.png" alt="مارك مهندس دليفري"><b>مهندس دليفري</b></a>
+  <nav class="nav"><a href="index.html">الرئيسية</a><a href="services.html">الخدمات</a><a href="how.html">إزاي بنشتغل</a><a href="faq.html">أسئلة</a><a href="order.html" aria-current="page">اطلب</a></nav>
+  <a class="btn btn-primary" href="order.html">اطلب مساعدة</a>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <div class="sec-head"><h2>اطلب مساعدة</h2>
+  <p>املا الخانات، وهنجهزلك رسالة جاهزة تبعتها على واتساب في ثانية. مش بنطلب منك دفع ولا تسجيل هنا.</p></div>
+  <div class="form-wrap">
+    <form id="req" novalidate>
+      <div class="form-row">
+        <label>الاسم<input id="f-name" name="name" type="text" placeholder="اسمك" required></label>
+        <label>الموبايل<input id="f-phone" name="phone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+      </div>
+      <div class="form-row">
+        <label>الجهة<input id="f-org" name="org" type="text" placeholder="جامعة / مدرسة / معهد"></label>
+        <label>الموعد النهائي<input id="f-due" name="due" type="date"></label>
+      </div>
+      <label>نوع الطلب
+        <select id="f-kind">
+          <option>مراجعة وشرح — جلسة ٩٠ دقيقة</option>
+          <option>تجميع معاك — من ٥ لـ ١٠ أيام</option>
+          <option>من الفكرة للمناقشة — من ٣ لـ ٥ أسابيع</option>
+          <option>مسار المدارس والجامعات</option>
+          <option>لسه مش متأكد — عايز أستشير</option>
+        </select>
+      </label>
+      <label>تفاصيل المشروع<textarea id="f-detail" placeholder="المشروع عن إيه، خلصت إيه، والقطع أو البرامج المتاحة"></textarea></label>
+      <button type="button" class="btn btn-primary" id="go">جهّز الرسالة</button>
+      <p class="hint">بنرد في خلال ٢٤ ساعة بخطة وسعر واضح.</p>
+      <div class="out" id="out"></div>
+      <div class="out-actions" id="acts" style="display:none">
+        <button type="button" class="btn btn-yellow" id="copy">انسخ الرسالة</button>
+        <a class="btn btn-ghost" id="send" href="#" target="_blank" rel="noopener">ابعت على واتساب</a>
+      </div>
+    </form>
+    <aside class="side">
+      <h3>قبل ما تبعت</h3>
+      <ul>
+        <li><span class="k">الموعد النهائي</span> — أهم حاجة، بنعرف منه لو الوقت يكفي.</li>
+        <li><span class="k">اللي خلصته</span> — ولو مفيش حاجة، قول كده، عادي.</li>
+        <li><span class="k">القطع المتاحة</span> — بتوفر وقت وجلسة كاملة.</li>
+      </ul>
+      <h3 style="margin-top:8px">تواصل مباشر</h3>
+      <ul>
+        <li><a href="https://wa.me/201065342768" target="_blank" rel="noopener"><span class="k">واتساب</span> 01065342768</a></li>
+        <li><span class="k">بوت تليجرام</span> — قريبًا</li>
+      </ul>
+      <p class="hint">مفيش أسعار معلنة على الموقع. بنبعت كتالوج الأسعار في المحادثة، والسعر النهائي بعد ما نشوف المشروع.</p>
+    </aside>
+  </div>
+</div></section>
+</main>
+<script>
+var WA = "201065342768";
+function build(){
+  var v = function(id){ return (document.getElementById(id).value || "").trim(); };
+  var name = v("f-name"), phone = v("f-phone"), org = v("f-org"),
+      due = v("f-due"), kind = document.getElementById("f-kind").value, detail = v("f-detail");
+  if(!name || !phone){
+    var o = document.getElementById("out");
+    o.className = "out on";
+    o.textContent = "اكتب الاسم والموبايل الأول، عشان نعرف نرد عليك.";
+    document.getElementById("acts").style.display = "none";
+    return;
+  }
+  var lines = ["طلب مساعدة — مهندس دليفري", "الاسم: " + name, "الموبايل: " + phone];
+  if(org) lines.push("الجهة: " + org);
+  lines.push("نوع الطلب: " + kind);
+  if(due) lines.push("الموعد النهائي: " + due);
+  if(detail) lines.push("التفاصيل: " + detail);
+  var msg = lines.join("\n");
+  var o = document.getElementById("out");
+  o.className = "out on";
+  o.textContent = msg;
+  document.getElementById("send").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+  document.getElementById("acts").style.display = "flex";
+  window.__msg = msg;
+}
+document.getElementById("go").addEventListener("click", build);
+document.getElementById("copy").addEventListener("click", function(){
+  var btn = this;
+  var done = function(){ btn.textContent = "اتنسخت ✓"; setTimeout(function(){ btn.textContent = "انسخ الرسالة"; }, 1800); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(window.__msg || "").then(done, fallback);
+  } else { fallback(); }
+  function fallback(){
+    var t = document.createElement("textarea");
+    t.value = window.__msg || ""; document.body.appendChild(t); t.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ btn.textContent = "انسخ الرسالة"; }
+    document.body.removeChild(t);
+  }
+});
+</script>
+
+<footer><div class="wrap">
+  <div class="who">
+    <img src="mark-2d.png" alt="">
+    <div><b>مهندس دليفري</b><span>من الفكرة للتسليم</span></div>
+  </div>
+  <div class="links">
+    <a href="https://wa.me/201065342768" target="_blank" rel="noopener">واتساب 01065342768</a>
+    <a href="services.html">الخدمات</a>
+    <a href="faq.html">أسئلة شائعة</a>
+  </div>
+</div>
+<div class="wrap"><p class="fine">الأسعار والتفاصيل استرشادية، والسعر النهائي بيتحدد بعد أول محادثة. آخر تحديث ٨ ديسمبر ٢٠٢٦. © مهندس دليفري</p></div>
+</footer>
+</body>
+</html>
