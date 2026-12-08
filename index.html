@@ -30,7 +30,10 @@
       <a class="btn btn-ghost" href="services.html">شوف الخدمات</a>
     </div>
   </div>
-  <div class="art"><img src="mark-2d.png" alt="مارك مهندس دليفري: خوذة على بوكس"></div>
+  <div class="art hero-mark" data-hero-mark>
+    <img class="hero-mark-static" src="mark-2d.png" alt="مارك مهندس دليفري: خوذة على بوكس" width="560" height="560">
+    <video class="hero-mark-video" muted loop playsinline autoplay preload="none" poster="mark-2d.png" aria-hidden="true" tabindex="-1"></video>
+  </div>
 </div></section>
 
 <section><div class="wrap">
@@ -82,5 +85,24 @@
 </div>
 <div class="wrap"><p class="fine">الأسعار والتفاصيل استرشادية، والسعر النهائي بيتحدد بعد أول محادثة. آخر تحديث ٨ ديسمبر ٢٠٢٦. © مهندس دليفري</p></div>
 </footer>
+<script>
+/* حركة المارك في الهيرو: تشتغل بس لو الملف موجود فعلاً، وإلا تفضل الصورة الثابتة.
+   mark-hero.webm (بشفافية) أو mark-hero.mp4 (بديل). */
+(function(){
+  var box=document.querySelector('[data-hero-mark]'); if(!box) return;
+  var v=box.querySelector('.hero-mark-video'); if(!v) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var list=['mark-hero.webm','mark-hero.mp4'];
+  (function next(i){
+    if(i>=list.length) return;
+    fetch(list[i],{method:'HEAD',cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('missing');
+      v.src=list[i];
+      v.play().catch(function(){});
+      v.addEventListener('playing',function(){ box.classList.add('is-playing'); },{once:true});
+    }).catch(function(){ next(i+1); });
+  })(0);
+})();
+</script>
 </body>
 </html>
